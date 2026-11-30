@@ -51,6 +51,46 @@ export const projects = [
     },
   },
   {
+    slug: 'to-saindo',
+    status: 'live',
+    live: 'https://to-saindo.vercel.app',
+    repo: 'https://github.com/jpedroferreira07/to-saindo',
+    image: 'work/to-saindo.jpg',
+    tags: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Agentes de IA', 'Vercel'],
+    pt: {
+      title: 'Tô saindo',
+      area: 'Site + Aplicativo · Hackathon',
+      summary:
+        'Mapa colaborativo do Rio de Janeiro que mostra o que está acontecendo em cada bairro e avisa a hora de sair de casa, com agentes de IA que conferem os reportes.',
+      context:
+        'Projeto em grupo (time 3 Builders) feito no hackathon Builders Day Rio, em 28/11/2026, na trilha aberta.',
+      highlights: [
+        'Mapa e feed com as ocorrências ativas do Rio (tiroteio, assalto, trânsito, chuva, árvore caída, buraco e outras), vindas de fontes oficiais, de dados reconhecidos, de notícias e de reportes das pessoas.',
+        'Toda ocorrência mostra fonte, horário e nível de confiança (Oficial, Confirmado, Não confirmado ou Exemplo) e expira depois de um tempo.',
+        'Qualquer pessoa pode reportar o que viu no mapa: um agente de triagem classifica, reescreve sem dados pessoais e decide se publica.',
+        'Como chegar: rota de A até B pelas ruas, com as ocorrências a até 500 m do caminho.',
+        'Seu trajeto de hoje: a pessoa cadastra rotas padrão e, antes do horário, um agente de rotas compara alternativas e manda uma notificação push com a hora de sair.',
+        'Aba de assistente que responde perguntas usando só as ocorrências do feed, citando fonte e horário. App instalável no celular (PWA).',
+      ],
+    },
+    en: {
+      title: 'Tô saindo (I am heading out)',
+      area: 'Website + App · Hackathon',
+      summary:
+        'A collaborative map of Rio de Janeiro that shows what is happening in each neighborhood and tells you when to leave home, with AI agents that check the reports.',
+      context:
+        'A group project (team 3 Builders) built at the Builders Day Rio hackathon on Nov 28, 2026, in the open track.',
+      highlights: [
+        'A map and feed with the active incidents in Rio (shootings, robberies, traffic, rain, fallen trees, potholes and more), from official sources, recognized datasets, news and people\'s reports.',
+        'Every incident shows its source, time and confidence level (Official, Confirmed, Unconfirmed or Example) and expires after a while.',
+        'Anyone can report what they saw on the map: a triage agent classifies it, rewrites it without personal data and decides whether to publish.',
+        'How to get there: a street route from A to B, with the incidents within 500 m of the path.',
+        'Your trip today: people save default routes and, before the time, a route agent compares alternatives and sends a push notification with when to leave.',
+        'An assistant tab that answers questions using only the incidents in the feed, citing source and time. The app can be installed on the phone (PWA).',
+      ],
+    },
+  },
+  {
     slug: 'foi-isso-que-eu-pedi',
     status: 'live',
     live: 'https://jpedroferreira07.github.io/foi-isso-que-eu-pedi/',
@@ -59,7 +99,7 @@ export const projects = [
     tags: ['HTML', 'JavaScript', 'ScrumBan', 'Miro', 'Notion'],
     pt: {
       title: 'Foi isso que eu pedi?',
-      area: 'Jogo + Web · Faculdade',
+      area: 'Jogo analógico + Validador offline · Faculdade',
       summary:
         'Jogo de tabuleiro analógico com um validador de prompts que funciona sem internet, para ensinar Engenharia de Prompt Ética em escolas com conexão ruim.',
       context:
@@ -74,7 +114,7 @@ export const projects = [
     },
     en: {
       title: 'Foi isso que eu pedi? (Is this what I asked for?)',
-      area: 'Game + Web · University',
+      area: 'Analog game + Offline validator · University',
       summary:
         'An analog board game with a prompt validator that works offline, to teach ethical prompt engineering in schools with poor internet access.',
       context:
@@ -97,7 +137,7 @@ export const projects = [
     tags: ['HTML5', 'CSS3', 'JavaScript'],
     pt: {
       title: 'Pizzaria dos Sete Mares',
-      area: 'Web · Pessoal',
+      area: 'Site · Pessoal',
       summary:
         'Site de uma pizzaria pirata fictícia, com cardápio interativo, pedido pelo WhatsApp e um galeão animado atravessando a tempestade.',
       context: 'Trabalho da AP1 de Desenvolvimento Web no Ibmec, depois redesenhado.',
@@ -111,7 +151,7 @@ export const projects = [
     },
     en: {
       title: 'Pizzaria dos Sete Mares',
-      area: 'Web · Personal',
+      area: 'Website · Personal',
       summary:
         'Website for a fictional pirate pizzeria, with an interactive menu, WhatsApp ordering and an animated galleon sailing through a storm.',
       context: 'AP1 assignment for Web Development at Ibmec, later redesigned.',
@@ -133,7 +173,7 @@ export const projects = [
     tags: ['HTML5', 'CSS3', 'JavaScript', 'PokeAPI', 'GSAP', 'Web Audio'],
     pt: {
       title: 'Mundo dos Pokémons',
-      area: 'Web · Pessoal',
+      area: 'Site · Pessoal',
       summary:
         'Site com todos os Pokémons, feito sobre a PokeAPI: galeria com busca e filtros, ficha de cada Pokémon, arena de batalha por turnos e favoritos.',
       context: 'Começou como trabalho da AP2 de Desenvolvimento Web no Ibmec e depois foi ampliado.',
@@ -148,7 +188,7 @@ export const projects = [
     },
     en: {
       title: 'Mundo dos Pokémons',
-      area: 'Web · Personal',
+      area: 'Website · Personal',
       summary:
         'A site with every Pokémon, built on the PokeAPI: a gallery with search and filters, a profile for each Pokémon, a turn-based battle arena and favorites.',
       context: 'It started as the AP2 assignment for Web Development at Ibmec and was expanded afterwards.',
@@ -205,7 +245,7 @@ export const projects = [
     tags: ['HTML', 'CSS', 'JavaScript', 'UX'],
     pt: {
       title: 'Zenkai Sushi',
-      area: 'Web · Design · Faculdade',
+      area: 'Site · Design · Faculdade',
       summary:
         'Site de um restaurante japonês temático de Dragon Ball em Shibuya, feito a partir da adaptação de um template de hotel para um novo segmento.',
       context: 'Trabalho em grupo (AP2) de Design Gráfico e User Experience no Ibmec, com quatro integrantes.',
@@ -219,7 +259,7 @@ export const projects = [
     },
     en: {
       title: 'Zenkai Sushi',
-      area: 'Web · Design · University',
+      area: 'Website · Design · University',
       summary:
         'Website for a Dragon Ball themed Japanese restaurant in Shibuya, built by adapting a hotel template to a new segment.',
       context: 'A group assignment (AP2) for Graphic Design and User Experience at Ibmec, with four members.',
