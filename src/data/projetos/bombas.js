@@ -1,4 +1,4 @@
-// Sistema Programável de 3 Bombas: trabalho de Arquitetura de Computadores (AP1), feito em grupo.
+// Sistema Programável de Três Bombas: trabalho de Arquitetura de Computadores (AP1), feito em grupo.
 // Arduino Mega 2560 que controla três bombas (LEDs) pelo nível de três reservatórios (potenciômetros),
 // montado numa caixa impressa em 3D.
 export default {
@@ -7,9 +7,9 @@ export default {
   repo: 'https://github.com/jpedroferreira07/sistema-prog-tres-bombas',
   // explicação completa do trabalho, feita pelo professor
   guide: 'https://claytonjasilva.github.io/arq_aulas/trabalho_ap1_tres_bombas.html',
-  image: 'work/bombas.webp',
+  image: 'work/bombas.jpg',
   tags: ['Arduino Mega 2560', 'C/C++', 'Eletrônica', 'Impressão 3D'],
-  video: { src: 'videos/bombas.mp4', poster: 'work/bombas.webp' },
+  video: { src: 'videos/bombas.mp4', poster: 'work/bombas.jpg' },
   screens: [
     { src: 'work/shots/bombas-1.webp', pt: 'Caixa do sistema em vista explodida, com tampa, placa e Arduino Mega', en: 'The system enclosure in an exploded view, with lid, board and Arduino Mega' },
     { src: 'work/shots/bombas-4.webp', pt: 'Diagrama de ligação no protoboard: Arduino Mega, três blocos com potenciômetro e LEDs, display de 7 segmentos e buzzer', en: 'Breadboard wiring diagram: Arduino Mega, three blocks with a potentiometer and LEDs, a 7-segment display and a buzzer' },
@@ -20,7 +20,7 @@ export default {
     { src: 'work/shots/bombas-7.webp', pt: 'Funcionamento: a bomba 2 liga com o reservatório abaixo de 30%', en: 'Operation: pump 2 turns on with the reservoir below 30%' },
   ],
   pt: {
-    title: 'Sistema Programável de 3 Bombas',
+    title: 'Sistema Programável de Três Bombas',
     area: 'Hardware · Faculdade',
     summary:
       'Sistema programável que controla três bombas pelo nível de três reservatórios, com display, LEDs e alarme, montado num Arduino Mega e protegido por uma caixa impressa em 3D. Ajudei em todas as partes: montagem da placa, programação e projeto da caixa.',
@@ -62,7 +62,7 @@ export default {
       'Fazer tudo caber e funcionar numa caixa só: soldar a placa com LEDs e resistores, ligar potenciômetros, display e buzzer ao Mega e projetar uma caixa que imprimisse sem suporte, com os LEDs visíveis e o Arduino preso de cabeça para baixo sob a tampa.',
   },
   en: {
-    title: '3-Pump Programmable System',
+    title: 'Programmable Three-Pump System',
     area: 'Hardware · University',
     summary:
       'A programmable system that controls three pumps from the level of three reservoirs, with a display, LEDs and an alarm, built on an Arduino Mega and protected by a 3D-printed enclosure. I helped with every part: board assembly, programming and the enclosure design.',
