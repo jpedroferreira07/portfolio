@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { localePath, useLang } from '../i18n/lang.js'
 import { asset, projectLabel, projects, projectUrl } from '../data/projects.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
@@ -20,6 +20,38 @@ function Block({ label, children }) {
       <h2 className="label">{label}</h2>
       <div className="col">{children}</div>
     </section>
+  )
+}
+
+// Botão "Código" com vários repositórios: abre uma lista de links
+function CodeMenu({ label, repos, lang, newTab }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div
+      className="code-menu"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
+      onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
+    >
+      <button type="button" className="btn ghost" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
+        {label}
+        <ChevronDown size={16} aria-hidden="true" className={open ? 'flip' : ''} />
+      </button>
+      {open && (
+        <ul className="code-list">
+          {repos.map((r) => (
+            <li key={r.url}>
+              <a href={r.url} target="_blank" rel="noopener noreferrer">
+                {r[lang]}
+                <ArrowUpRight size={14} aria-hidden="true" />
+                <span className="sr-only">{newTab}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   )
 }
 
@@ -107,11 +139,16 @@ export default function ProjectPage() {
                 <span className="sr-only">{t.contact.newTab}</span>
               </a>
             ))}
-            {project.repo && project.repo !== projectUrl(project) && (
-              <a className="btn ghost" href={project.repo} target="_blank" rel="noopener noreferrer">
-                {t.projects.code}
-                <span className="sr-only">{t.contact.newTab}</span>
-              </a>
+            {project.repos ? (
+              <CodeMenu label={t.projects.code} repos={project.repos} lang={lang} newTab={t.contact.newTab} />
+            ) : (
+              project.repo &&
+              project.repo !== projectUrl(project) && (
+                <a className="btn ghost" href={project.repo} target="_blank" rel="noopener noreferrer">
+                  {t.projects.code}
+                  <span className="sr-only">{t.contact.newTab}</span>
+                </a>
+              )
             )}
             <StatusTag status={project.status} />
           </div>
