@@ -14,7 +14,8 @@ export default {
     { src: 'work/shots/foi-isso-2.jpg', pt: 'Página inicial do site', en: 'Site home page' },
   ],
   video: {
-    src: 'https://jpedroferreira07.github.io/foi-isso-que-eu-pedi/apresentacao/registro-da-apresentacao.mp4',
+    // vídeo que ensina como jogar (Manual do Professor), servido pelo GitHub Pages do projeto
+    src: 'https://jpedroferreira07.github.io/foi-isso-que-eu-pedi/video-de-apresentacao/Manual_do_Professor_video.mp4',
   },
   pt: {
     title: 'Foi isso que eu pedi?',

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLang } from '../i18n/lang.js'
 import { projects } from '../data/projects.js'
@@ -48,6 +48,10 @@ export default function Featured() {
           scrub: true,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
+            // no primeiro e no último projeto o botão que não leva a lugar nenhum fica apagado
+            section.querySelectorAll('[data-dir]').forEach((b) => {
+              b.disabled = (b.dataset.dir === '-1' && self.progress < 0.01) || (b.dataset.dir === '1' && self.progress > 0.99)
+            })
             if (bar) bar.style.transform = `scaleX(${self.progress})`
             const c = String(Math.min(cards.length, Math.round(self.progress * (cards.length - 1)) + 1)).padStart(2, '0')
             if (count && c !== lastCount) {
@@ -107,12 +111,62 @@ export default function Featured() {
     window.scrollTo({ top: st.start + (next / last) * (st.end - st.start), behavior: 'smooth' })
   }
 
+  // Além dos botões: setas do teclado, roda/trackpad na horizontal e arrastar para o lado
+  useEffect(() => {
+    const section = ref.current
+    if (!section || off) return
+    const active = () => !!railRef.current && railRef.current.isActive
+    const onKey = (e) => {
+      if (!active() || e.altKey || e.ctrlKey || e.metaKey) return
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+      const tag = e.target.tagName
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || e.target.isContentEditable) return
+      e.preventDefault()
+      go(e.key === 'ArrowRight' ? 1 : -1)
+    }
+    const onWheel = (e) => {
+      if (!active() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
+      e.preventDefault()
+      window.scrollBy(0, e.deltaX)
+    }
+    let sx = 0
+    let sy = 0
+    const onDown = (e) => {
+      sx = e.clientX
+      sy = e.clientY
+    }
+    const onUp = (e) => {
+      if (!active()) return
+      const dx = e.clientX - sx
+      const dy = e.clientY - sy
+      if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1)
+    }
+    window.addEventListener('keydown', onKey)
+    section.addEventListener('wheel', onWheel, { passive: false })
+    section.addEventListener('pointerdown', onDown)
+    section.addEventListener('pointerup', onUp)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      section.removeEventListener('wheel', onWheel)
+      section.removeEventListener('pointerdown', onDown)
+      section.removeEventListener('pointerup', onUp)
+    }
+    // go só usa refs e a lista de projetos
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [off])
+
   return (
     <section ref={ref} id="projects" className="sec work" aria-labelledby="work-title">
       <div className="wrap">
         <SectionTitle id="work-title" text={t.projects.label} caption={t.projects.caption} />
       </div>
       <div className="work-pin">
+        <button type="button" className="work-side work-side-prev" data-dir="-1" onClick={() => go(-1)} tabIndex={-1} aria-hidden="true">
+          <ChevronLeft size={28} aria-hidden="true" />
+        </button>
+        <button type="button" className="work-side work-side-next" data-dir="1" onClick={() => go(1)} tabIndex={-1} aria-hidden="true">
+          <ChevronRight size={28} aria-hidden="true" />
+        </button>
         <ol className="work-track">
           {projects.map((p, i) => (
             <li key={p.slug} className="work-slide">
@@ -121,10 +175,10 @@ export default function Featured() {
           ))}
         </ol>
         <div className="wrap work-meta">
-          <button type="button" className="work-arrow" onClick={() => go(-1)} aria-label={t.projects.prev}>
+          <button type="button" className="work-arrow" data-dir="-1" onClick={() => go(-1)} aria-label={t.projects.prev}>
             <ChevronLeft size={18} aria-hidden="true" />
           </button>
-          <button type="button" className="work-arrow" onClick={() => go(1)} aria-label={t.projects.next}>
+          <button type="button" className="work-arrow" data-dir="1" onClick={() => go(1)} aria-label={t.projects.next}>
             <ChevronRight size={18} aria-hidden="true" />
           </button>
           <span className="work-count" aria-hidden="true">

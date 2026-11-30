@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { localePath, useLang } from '../i18n/lang.js'
@@ -30,6 +30,15 @@ export default function ProjectPage() {
   const ref = useRef(null)
   const [zoom, setZoom] = useState(null)
   const project = projects.find((p) => p.slug === slug)
+
+  // guarda qual projeto está aberto, para o voltar do navegador cair no card certo
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('lastProject', slug)
+    } catch {
+      // sem armazenamento, segue sem lembrar
+    }
+  }, [slug])
   const tx = project?.[lang]
 
   usePageMeta({
@@ -61,7 +70,7 @@ export default function ProjectPage() {
   return (
     <article ref={ref} className="proj">
       <div className="wrap">
-        <Link className="back" to={localePath(lang, '/')} state={{ scrollTo: 'projects' }}>
+        <Link className="back" to={localePath(lang, '/')} state={{ scrollTo: 'projects', project: slug }}>
           <ArrowLeft size={16} aria-hidden="true" /> {t.project.back}
         </Link>
 

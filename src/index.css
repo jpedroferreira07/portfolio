@@ -1006,6 +1006,9 @@ main:focus {
 .work-meta {
   display: none;
 }
+.work-side {
+  display: none;
+}
 @media (min-width: 900px) {
   .work-card {
     grid-template-columns: 1.25fr 1fr;
@@ -1087,6 +1090,40 @@ main:focus {
     color: #f1f5fb;
     cursor: pointer;
     transition: background-color 0.25s, border-color 0.25s;
+  }
+  /* botões grandes nas laterais, para ir e voltar entre os projetos */
+  .work.is-rail .work-side {
+    position: absolute;
+    z-index: 6;
+    top: calc(50% - 56px);
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 1px solid #ffffff55;
+    border-radius: 50%;
+    background: #031634e6;
+    color: #f1f5fb;
+    cursor: pointer;
+    box-shadow: 0 10px 30px -10px #000000;
+    transition: background-color 0.25s, border-color 0.25s, opacity 0.25s;
+  }
+  .work-side-prev {
+    left: clamp(12px, 2vw, 32px);
+  }
+  .work-side-next {
+    right: clamp(12px, 2vw, 32px);
+  }
+  .work.is-rail .work-side:hover {
+    background: #0f3a74;
+    border-color: #3ea4ff;
+  }
+  .work-side:disabled,
+  .work-arrow:disabled {
+    opacity: 0.25;
+    cursor: default;
+    pointer-events: none;
   }
   .work-arrow:hover {
     background: #1d78dc33;
