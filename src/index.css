@@ -193,6 +193,9 @@ main:focus {
   text-transform: uppercase;
   padding-top: 0.55em;
 }
+.proj .label::before {
+  display: none;
+}
 .label::before {
   content: '';
   display: inline-block;
@@ -1038,7 +1041,9 @@ main:focus {
   }
   .work.is-rail .card-sum {
     margin: 0;
-    font-size: clamp(0.92rem, 2.5svh, clamp(1.1rem, 1.5vw, 1.3rem));
+    max-width: none;
+    font-size: clamp(0.85rem, 2.15svh, clamp(1.1rem, 1.5vw, 1.3rem));
+    line-height: 1.5;
   }
   .work.is-rail .card-foot {
     margin-top: 4px;

@@ -101,7 +101,7 @@ export const projects = [
       title: 'Foi isso que eu pedi?',
       area: 'Jogo analógico + Validador offline · Faculdade',
       summary:
-        'Jogo de tabuleiro analógico com um validador de prompts que funciona sem internet, para ensinar Engenharia de Prompt Ética em escolas com conexão ruim.',
+        'Jogo de tabuleiro analógico com validador de prompts que funciona 100% sem internet, criado para ensinar Engenharia de Prompt Ética a professores e alunos de escolas públicas e privadas sem conectividade ou com conexão de baixa qualidade, combatendo a exclusão no aprendizado de IA Generativa.',
       context:
         'Projeto em grupo de Métodos Ágeis de Desenvolvimento de Software no Ibmec, feito com ScrumBan entre 29/09 e 17/11/2026 e apresentado a uma banca.',
       highlights: [
@@ -116,7 +116,7 @@ export const projects = [
       title: 'Foi isso que eu pedi? (Is this what I asked for?)',
       area: 'Analog game + Offline validator · University',
       summary:
-        'An analog board game with a prompt validator that works offline, to teach ethical prompt engineering in schools with poor internet access.',
+        'An analog board game with a prompt validator that works 100% offline, created to teach Ethical Prompt Engineering to teachers and students in public and private schools with no connectivity or poor-quality connections, fighting exclusion in Generative AI learning.',
       context:
         'A group project for Agile Software Development Methods at Ibmec, built with ScrumBan between Sep 29 and Nov 17, 2026 and presented to a panel.',
       highlights: [
