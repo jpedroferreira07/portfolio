@@ -3,7 +3,9 @@ import { localePath, useLang } from '../i18n/lang.js'
 import { profile } from '../data/profile.js'
 import { asset } from '../data/projects.js'
 import { useSectionNav } from '../hooks/useSectionNav.js'
-import { SECTIONS } from './Nav.jsx'
+import { SECTIONS } from './sections.js'
+
+const YEAR = new Date().getFullYear()
 
 export default function Footer() {
   const { lang, t } = useLang()
@@ -64,9 +66,14 @@ export default function Footer() {
 
         <div className="foot-end">
           <p>
-            © {new Date().getFullYear()} {t.footer.rights} {profile.name}
+            © {YEAR} {t.footer.rights} {profile.name}
           </p>
         </div>
+      </div>
+
+      {/* nome grande e apagado no fim da página, cortado embaixo (só decoração) */}
+      <div className="foot-mark" aria-hidden="true">
+        joãopedroferreira
       </div>
     </footer>
   )

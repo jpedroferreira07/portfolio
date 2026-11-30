@@ -8,8 +8,7 @@ import { useMotion } from '../hooks/useMotion.jsx'
 import { profile } from '../data/profile.js'
 import { asset } from '../data/projects.js'
 import { scrollToTarget } from '../motion/scroll.js'
-
-export const SECTIONS = ['about', 'projects', 'experience', 'contact']
+import { SECTIONS } from './sections.js'
 
 // Menu em cápsula flutuante, com uma pílula que desliza até a seção atual
 export default function Nav() {
@@ -19,7 +18,10 @@ export default function Nav() {
   const goTo = useSectionNav()
   const navRef = useRef(null)
   const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
+  // O menu guarda em qual página foi aberto: ao trocar de página ele fecha sozinho
+  const [openAt, setOpenAt] = useState(null)
+  const open = openAt === pathname
+  const setOpen = (value) => setOpenAt(value ? pathname : null)
   const [pill, setPill] = useState(null)
   const isHome = pathname === localePath(lang, '/')
   const active = useScrollSpy(SECTIONS, isHome)
@@ -43,11 +45,10 @@ export default function Nav() {
     return () => window.removeEventListener('resize', measure)
   }, [active, lang])
 
-  // Fecha o menu ao trocar de página e com Esc
-  useEffect(() => setOpen(false), [pathname])
+  // Fecha o menu com Esc
   useEffect(() => {
     if (!open) return
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    const onKey = (e) => e.key === 'Escape' && setOpenAt(null)
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
@@ -129,7 +130,7 @@ export default function Nav() {
             className="menu-b"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => setOpen(!open)}
           >
             {open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
             {open ? t.close : t.menu}

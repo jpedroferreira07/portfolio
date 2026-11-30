@@ -606,6 +606,8 @@ main:focus {
   position: relative;
   flex: 1;
   display: grid;
+  /* sem isso, no celular a coluna crescia até caber o conteúdo mais largo e a página ganhava rolagem lateral */
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   align-items: center;
   gap: clamp(48px, 6vw, 72px);
@@ -723,6 +725,8 @@ main:focus {
 }
 .deck-caption {
   display: flex;
+  /* com 7 projetos os pontinhos não cabem ao lado do texto no celular: quebram para a linha de baixo */
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
@@ -1635,6 +1639,26 @@ body::before {
     linear-gradient(180deg, #0a2c60, #031634);
   border-top: 1px solid #6bb8f540;
   font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+}
+.foot {
+  overflow: hidden;
+}
+.foot-mark {
+  margin-top: clamp(28px, 4.5vw, 64px);
+  margin-bottom: -0.2em;
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(2.4rem, 10.7vw, 13.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  /* azul do portfólio que some para baixo, como se saísse do rodapé */
+  background: linear-gradient(180deg, #3ea4ff55 0%, #3ea4ff22 50%, transparent 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+  pointer-events: none;
 }
 .foot::before {
   content: '';
