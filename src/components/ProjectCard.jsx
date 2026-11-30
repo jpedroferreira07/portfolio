@@ -53,6 +53,15 @@ export default function ProjectCard({ project, index, total }) {
                 </span>
               </a>
             )}
+            {project.guide && (
+              <a className="link-arrow" href={project.guide} target="_blank" rel="noopener noreferrer">
+                {t.projects.openGuide}
+                <ArrowUpRight size={16} aria-hidden="true" />
+                <span className="sr-only">
+                  : {tx.title} {t.contact.newTab}
+                </span>
+              </a>
+            )}
             <Link className="btn" to={to}>
               {t.projects.view}
               <span className="sr-only">: {tx.title}</span>

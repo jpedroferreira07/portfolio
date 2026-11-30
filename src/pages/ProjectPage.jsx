@@ -93,6 +93,13 @@ export default function ProjectPage() {
                 <span className="sr-only">{t.contact.newTab}</span>
               </a>
             )}
+            {project.guide && (
+              <a className="btn ghost" href={project.guide} target="_blank" rel="noopener noreferrer">
+                {t.projects.openGuide}
+                <ArrowUpRight size={16} aria-hidden="true" />
+                <span className="sr-only">{t.contact.newTab}</span>
+              </a>
+            )}
             {project.repo && project.repo !== projectUrl(project) && (
               <a className="btn ghost" href={project.repo} target="_blank" rel="noopener noreferrer">
                 {t.projects.code}
