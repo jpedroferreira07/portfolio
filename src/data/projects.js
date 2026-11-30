@@ -26,8 +26,9 @@ import conversor from './projetos/conversor.js'
 import zenkai from './projetos/zenkai.js'
 import labtech from './projetos/labtech.js'
 import bombas from './projetos/bombas.js'
+import pkz from './projetos/pkz.js'
 
-export const projects = [intelligent, tosaindo, foiisso, labtech, bombas, pizzaria, pokemons, conversor, zenkai]
+export const projects = [intelligent, tosaindo, foiisso, labtech, pkz, bombas, pizzaria, pokemons, conversor, zenkai]
 
 // Caminho de arquivos em public/ respeitando o base do Vite
 export const asset = (path) => (/^https?:\/\//.test(path) ? path : `${import.meta.env.BASE_URL}${path}`)
