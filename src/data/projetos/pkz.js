@@ -66,11 +66,9 @@ export default {
       'Código organizado por componentes e páginas, com testes da validação do agendamento e dos dados de SEO de cada rota.',
     ],
     role:
-      'Ajudei a desenvolver as duas versões do site, a Vanilla e a React. Na documentação, fiz a transcrição e o levantamento das demandas das duas reuniões com o cliente, o 5W2H da PKZ e do One To One, o brainstorm e a documentação do agendamento.',
-    challenges: [
-      'Refazer o site em React cumprindo as regras da disciplina (um único index.html, navegação com Link, estado com useState) sem perder o visual da versão Vanilla.',
-      'Manter duas marcas com identidades diferentes no mesmo código: as folhas de estilo usam os mesmos nomes de classe, então cada página aplica o seu CSS só enquanto está na tela.',
-    ],
+      'Ajudei a desenvolver as duas versões do site, a Vanilla e a React. Fora Scrum, mapeamento e README, os commits de código foram divididos entre os integrantes do grupo, ao terminar todo o projeto. Na documentação, fiz a transcrição e o levantamento das demandas das duas reuniões com o cliente, o 5W2H da PKZ e do One To One, o brainstorm e a documentação do agendamento.',
+    challenges:
+      'O maior desafio foi refazer o site em React cumprindo as regras da disciplina (um único index.html, navegação com Link, estado com useState) sem perder o visual da versão Vanilla. Outro foi manter duas marcas com identidades diferentes no mesmo código: as folhas de estilo usam os mesmos nomes de classe, então cada página aplica o seu CSS só enquanto está na tela.',
   },
   en: {
     title: 'Playmakerz PKZ & One to One',
@@ -107,10 +105,8 @@ export default {
       'Code organized by components and pages, with tests for the booking validation and for the SEO data of each route.',
     ],
     role:
-      'I helped develop both versions of the site, the Vanilla one and the React one. In the documentation, I wrote the transcripts and the list of demands from both client meetings, the 5W2H for PKZ and One To One, the brainstorm and the booking documentation.',
-    challenges: [
-      'Rebuilding the site in React within the course rules (a single index.html, navigation with Link, state with useState) without losing the look of the Vanilla version.',
-      'Keeping two brands with different identities in the same code: the stylesheets use the same class names, so each page applies its own CSS only while it is on screen.',
-    ],
+      'I helped develop both versions of the site, the Vanilla one and the React one. Apart from Scrum, mapping and the README, the code commits were split among the group members when the whole project was finished. In the documentation, I wrote the transcripts and the list of demands from both client meetings, the 5W2H for PKZ and One To One, the brainstorm and the booking documentation.',
+    challenges:
+      'The main challenge was rebuilding the site in React within the course rules (a single index.html, navigation with Link, state with useState) without losing the look of the Vanilla version. Another was keeping two brands with different identities in the same code: the stylesheets use the same class names, so each page applies its own CSS only while it is on screen.',
   },
 }
