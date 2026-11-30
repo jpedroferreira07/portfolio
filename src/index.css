@@ -1045,7 +1045,11 @@ main:focus {
     font-size: clamp(0.85rem, 2.15svh, clamp(1.1rem, 1.5vw, 1.3rem));
     line-height: 1.5;
   }
+  .work.is-rail .card-actions {
+    gap: 8px 20px;
+  }
   .work.is-rail .card-foot {
+    gap: 8px 16px;
     margin-top: 4px;
     padding-top: clamp(10px, 1.8svh, 20px);
   }

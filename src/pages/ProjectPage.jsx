@@ -65,6 +65,13 @@ export default function ProjectPage() {
               <ArrowUpRight size={16} aria-hidden="true" />
               <span className="sr-only">{t.contact.newTab}</span>
             </a>
+            {project.app && (
+              <a className="btn ghost" href={project.app} target="_blank" rel="noopener noreferrer">
+                {t.projects.openApp}
+                <ArrowUpRight size={16} aria-hidden="true" />
+                <span className="sr-only">{t.contact.newTab}</span>
+              </a>
+            )}
             {project.repo && project.repo !== projectUrl(project) && (
               <a className="btn ghost" href={project.repo} target="_blank" rel="noopener noreferrer">
                 {t.projects.code}

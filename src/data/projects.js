@@ -55,6 +55,8 @@ export const projects = [
     slug: 'to-saindo',
     status: 'live',
     live: 'https://to-saindo.vercel.app',
+    // endereço do aplicativo (versão de celular); gera o botão "Abrir aplicativo"
+    app: 'https://to-saindo.vercel.app/celular',
     repo: 'https://github.com/jpedroferreira07/to-saindo',
     image: 'work/to-saindo.jpg',
     // o site e o aplicativo se alternam na imagem do projeto
