@@ -11,11 +11,13 @@ export default {
   images: ['work/to-saindo.jpg', 'work/to-saindo-app.jpg'],
   tags: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Agentes de IA', 'Vercel'],
   screens: [
-    { src: 'work/to-saindo.jpg', pt: 'Página inicial do site, com o letreiro de alertas', en: 'Site home page, with the alerts ticker' },
-    { src: 'work/to-saindo-app.jpg', pt: 'Mapa do Rio com as ocorrências e o feed ao vivo', en: 'Map of Rio with the incidents and the live feed' },
+    { src: 'work/to-saindo.jpg', pt: 'Página inicial do site, com o letreiro de alertas (chuva forte)', en: 'Site home page, with the alerts ticker (heavy rain)' },
+    { src: 'work/to-saindo-app.jpg', pt: 'Mapa 3D do Rio com as ocorrências e o feed ao vivo', en: '3D map of Rio with the incidents and the live feed' },
+    { src: 'work/shots/tosaindo-5.jpg', pt: 'Como chegar: rota pelas ruas com as ocorrências do caminho', en: 'How to get there: a street route with the incidents on the way' },
     { src: 'work/shots/tosaindo-1.jpg', pt: 'Feed com as ocorrências, a fonte e o selo de confiança', en: 'Feed with the incidents, source and confidence badge' },
+    { src: 'work/shots/tosaindo-4.jpg', pt: 'O aplicativo funcionando dentro do celular, direto no site', en: 'The app running inside the phone, right on the site' },
+    { src: 'work/shots/tosaindo-3.jpg', pt: 'Versão de celular do aplicativo: mapa e rota traçada', en: 'Mobile version of the app: map and traced route' },
     { src: 'work/shots/tosaindo-2.jpg', pt: 'Aba Assistente, que responde sobre o feed', en: 'Assistant tab, which answers questions about the feed' },
-    { src: 'work/shots/tosaindo-3.jpg', pt: 'Versão de celular do aplicativo', en: 'Mobile version of the app' },
   ],
   video: {
     src: 'https://cdn.jsdelivr.net/gh/jpedroferreira07/to-saindo@main/docs/video/to-saindo-demo.mp4',
