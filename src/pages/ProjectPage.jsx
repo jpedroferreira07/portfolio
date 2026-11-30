@@ -100,6 +100,13 @@ export default function ProjectPage() {
                 <span className="sr-only">{t.contact.newTab}</span>
               </a>
             )}
+            {project.links?.map((l) => (
+              <a key={l.url} className="btn ghost" href={l.url} target="_blank" rel="noopener noreferrer">
+                {l[lang]}
+                <ArrowUpRight size={16} aria-hidden="true" />
+                <span className="sr-only">{t.contact.newTab}</span>
+              </a>
+            ))}
             {project.repo && project.repo !== projectUrl(project) && (
               <a className="btn ghost" href={project.repo} target="_blank" rel="noopener noreferrer">
                 {t.projects.code}
