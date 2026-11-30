@@ -2,8 +2,8 @@
 export default {
   slug: 'zenkai-sushi',
   status: 'live',
-  live: 'https://jpedroferreira07.github.io/design-grafico-ux/',
-  repo: 'https://github.com/jpedroferreira07/design-grafico-ux',
+  live: 'https://jpedroferreira07.github.io/zenkai-sushi/',
+  repo: 'https://github.com/jpedroferreira07/zenkai-sushi',
   image: 'work/zenkai-sushi.jpg',
   tags: ['HTML', 'CSS', 'JavaScript', 'UX'],
   screens: [
