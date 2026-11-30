@@ -6,7 +6,7 @@ Feito com React 19, Vite, CSS puro, react-router, GSAP (ScrollTrigger) e as font
 
 ## Publicação
 
-- Link do site publicado: https://jpedroferreira07.github.io/portfolio/
+- Link do site publicado: https://joaopedroferreira-portfolio.vercel.app/
 
 ## Animações
 
