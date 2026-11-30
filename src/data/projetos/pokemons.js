@@ -56,6 +56,9 @@ export default {
       'Projeto pessoal, desenvolvido por mim do começo ao fim, com apoio do Claude no código e na revisão. Comecei no trabalho da AP2 de Desenvolvimento Web e depois evoluí o site por conta própria.',
     challenges:
       'Fazer uma batalha por turnos fiel às regras dos jogos (nível 50, tipos, bônus do mesmo tipo, críticos, precisão e velocidade) usando só os dados da PokeAPI, e ao mesmo tempo manter muitas animações (WebGL, GSAP e Lenis) sem prejudicar a acessibilidade, com opção de pausar tudo e respeito à preferência de reduzir movimento.',
+    nextSteps: [
+      'Criar um modo online na arena de batalha do site, para jogar contra amigos em outros dispositivos.',
+    ],
   },
   en: {
     title: 'Mundo dos Pokémons',
@@ -99,5 +102,8 @@ export default {
       'A personal project, built by me from start to finish, with Claude as support on the code and review. I started with the AP2 Web Development assignment and then kept evolving the site on my own.',
     challenges:
       'Building a turn-based battle faithful to the rules of the games (level 50, types, same-type bonus, criticals, accuracy and speed) using only data from the PokeAPI, while keeping many animations (WebGL, GSAP and Lenis) without hurting accessibility, with an option to pause everything and support for the reduced motion preference.',
+    nextSteps: [
+      'Create an online mode for the battle arena of the site, to play against friends on other devices.',
+    ],
   },
 }
