@@ -60,7 +60,7 @@ export default {
       'O desafio central era ensinar IA generativa sem depender de internet. Isso levou a duas decisões: um jogo analógico que explica a estrutura do prompt, e um validador que simula a avaliação de uma IA dentro de um único arquivo HTML, sem nenhuma chamada externa. No processo, aprendi a trabalhar com ScrumBan na prática, com limite de WIP, cerimônias a cada sprint e evidências visíveis do andamento.',
     nextSteps: [
       'Produzir um artigo científico sobre o jogo e o validador, a partir do que foi construído e testado.',
-      'Apresentar o jogo nas escolas, levando o Cidade-Prompt para estudantes e professores. Os dois caminhos foram sugeridos pelo professor e pela banca, que gostaram muito do projeto.',
+      'Apresentar o jogo nas escolas, levando o Cidade-Prompt para estudantes e professores.',
     ],
   },
   en: {
@@ -106,7 +106,7 @@ export default {
       'The central challenge was teaching generative AI without relying on the internet. That led to two decisions: an analog game that explains the structure of a prompt, and a validator that simulates an AI evaluation inside a single HTML file, with no external calls. Along the way, I learned to use ScrumBan in practice, with WIP limits, ceremonies every sprint and visible evidence of progress.',
     nextSteps: [
       'Write a scientific paper about the game and the validator, based on what was built and tested.',
-      'Take the game to schools, bringing Cidade-Prompt to students and teachers. Both paths were suggested by the professor and the panel, who really liked the project.',
+      'Take the game to schools, bringing Cidade-Prompt to students and teachers.',
     ],
   },
 }
