@@ -58,6 +58,10 @@ export default {
       'Como desenvolvedor, trabalhei principalmente no conteúdo pedagógico do jogo e no validador. Na Sprint 2, descrevi os 5 elementos do prompt com exemplos de prompt bom e ruim, escolhi os padrões de design de Björk e transformei cada técnica em desafios de carta. Na Sprint 3, escrevi as cartas de contexto. Na Sprint 4, desenvolvi o validador que compara o prompt com o gabarito e dá a nota, além das mensagens de feedback, da tela de resultado e da identidade visual do app. Na Sprint 5, revisei texto e layout, preparei a versão final do Manual do Professor e deixei o validador 100% offline. Em todas as sprints, registrei as weeklies e participei das reuniões de planejamento, revisão e retrospectiva.',
     challenges:
       'O desafio central era ensinar IA generativa sem depender de internet. Isso levou a duas decisões: um jogo analógico que explica a estrutura do prompt, e um validador que simula a avaliação de uma IA dentro de um único arquivo HTML, sem nenhuma chamada externa. No processo, aprendi a trabalhar com ScrumBan na prática, com limite de WIP, cerimônias a cada sprint e evidências visíveis do andamento.',
+    nextSteps: [
+      'Produzir um artigo científico sobre o jogo e o validador, a partir do que foi construído e testado.',
+      'Apresentar o jogo nas escolas, levando o Cidade-Prompt para estudantes e professores. Os dois caminhos foram sugeridos pelo professor e pela banca, que gostaram muito do projeto.',
+    ],
   },
   en: {
     title: 'Foi isso que eu pedi? (Is this what I asked for?)',
@@ -100,5 +104,9 @@ export default {
       "As a developer, I worked mainly on the game's educational content and on the validator. In Sprint 2, I described the 5 elements of a prompt with good and bad prompt examples, chose the Björk design patterns and turned each technique into card challenges. In Sprint 3, I wrote the context cards. In Sprint 4, I built the validator that compares the prompt with the answer key and gives the score, plus the feedback messages, the result screen and the app's visual identity. In Sprint 5, I reviewed text and layout, prepared the final version of the Teacher's Manual and made the validator 100% offline. In every sprint, I recorded the weeklies and took part in the planning, review and retrospective meetings.",
     challenges:
       'The central challenge was teaching generative AI without relying on the internet. That led to two decisions: an analog game that explains the structure of a prompt, and a validator that simulates an AI evaluation inside a single HTML file, with no external calls. Along the way, I learned to use ScrumBan in practice, with WIP limits, ceremonies every sprint and visible evidence of progress.',
+    nextSteps: [
+      'Write a scientific paper about the game and the validator, based on what was built and tested.',
+      'Take the game to schools, bringing Cidade-Prompt to students and teachers. Both paths were suggested by the professor and the panel, who really liked the project.',
+    ],
   },
 }

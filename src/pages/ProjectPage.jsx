@@ -190,6 +190,16 @@ export default function ProjectPage() {
           </Block>
         )}
 
+        {tx.nextSteps?.length > 0 && (
+          <Block label={t.project.nextSteps}>
+            <ul className="bl">
+              {tx.nextSteps.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </Block>
+        )}
+
         {project.screens?.length > 0 && (
           <Block label={t.project.screens}>
             <ul className="shots-grid">
