@@ -7,6 +7,7 @@
 //   'live' -> projeto publicado no GitHub Pages: preencha `live` (site) e `repo` (código)
 //   'code' -> projeto sem site, só o repositório no GitHub: preencha `repo`
 //   'demo' -> cópia hospedada no portfólio em public/demos/<slug>/ (campo `demo`)
+// image: imagem principal. images (opcional): lista de imagens que se alternam.
 // O botão principal abre `live`; se não houver, a `demo`; se também não houver, o `repo`.
 
 export const projects = [
@@ -56,6 +57,8 @@ export const projects = [
     live: 'https://to-saindo.vercel.app',
     repo: 'https://github.com/jpedroferreira07/to-saindo',
     image: 'work/to-saindo.jpg',
+    // o site e o aplicativo se alternam na imagem do projeto
+    images: ['work/to-saindo.jpg', 'work/to-saindo-app.jpg'],
     tags: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Agentes de IA', 'Vercel'],
     pt: {
       title: 'Tô saindo',

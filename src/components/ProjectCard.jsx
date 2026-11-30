@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { localePath, useLang } from '../i18n/lang.js'
-import { asset, projectLabel, projectUrl } from '../data/projects.js'
+import { projectLabel, projectUrl } from '../data/projects.js'
 import StatusTag from './StatusTag.jsx'
 import HoloFrame from './HoloFrame.jsx'
+import ProjectImage from './ProjectImage.jsx'
 
 // Card de projeto: imagem holográfica de um lado e texto do outro
 export default function ProjectCard({ project, index, total }) {
@@ -16,15 +17,7 @@ export default function ProjectCard({ project, index, total }) {
     <article className="work-card">
       <Link className="work-media" to={to} tabIndex={-1} aria-hidden="true">
         <HoloFrame>
-          <img
-            className="parallax"
-            src={asset(project.image)}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            width="1440"
-            height="900"
-          />
+          <ProjectImage project={project} />
         </HoloFrame>
       </Link>
       <div className="work-body">

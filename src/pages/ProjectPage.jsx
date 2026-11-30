@@ -2,13 +2,14 @@ import { useLayoutEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { localePath, useLang } from '../i18n/lang.js'
-import { asset, projectLabel, projects, projectUrl } from '../data/projects.js'
+import { projectLabel, projects, projectUrl } from '../data/projects.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 import { useMotion } from '../hooks/useMotion.jsx'
 import { gsap } from '../motion/gsap.js'
 import StatusTag from '../components/StatusTag.jsx'
 import Reveal from '../components/Reveal.jsx'
 import HoloFrame from '../components/HoloFrame.jsx'
+import ProjectImage from '../components/ProjectImage.jsx'
 import NotFound from './NotFound.jsx'
 
 export default function ProjectPage() {
@@ -78,7 +79,7 @@ export default function ProjectPage() {
         <div className="proj-shot">
           <a href={projectUrl(project)} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
             <HoloFrame max={5}>
-              <img className="parallax" src={asset(project.image)} alt={tx.title} width="1440" height="900" />
+              <ProjectImage project={project} alt={tx.title} />
             </HoloFrame>
           </a>
         </div>

@@ -1159,6 +1159,19 @@ main:focus {
   background: #0a2d5e;
   box-shadow: 0 30px 80px -30px #000000cc, 0 0 0 1px #ffffff08 inset;
 }
+/* várias imagens do mesmo projeto, uma sobre a outra, trocando com fade */
+.shots {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.shots img {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.shots img.is-on {
+  opacity: 1;
+}
 .holo img {
   position: absolute;
   inset: 0;
