@@ -893,7 +893,7 @@ main:focus {
   padding-bottom: 0.18em;
   margin: 0 0 -0.18em;
   /* branco que vira azul no final da palavra */
-  background: linear-gradient(90deg, #f1f5fb 0%, #f1f5fb 52%, #3ea4ff 82%, #2f8fe0 100%);
+  background: linear-gradient(90deg, #f1f5fb 0%, #f1f5fb 52%, #3ea4ff 82%, #3ea4ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -960,7 +960,7 @@ main:focus {
   gap: 14px;
 }
 .work-index {
-  color: #8fc0ff;
+  color: #3ea4ff;
   font: 500 0.8rem/1 "Geist Mono Variable", ui-monospace, "SFMono-Regular", Consolas, monospace;
   letter-spacing: 0.2em;
 }
@@ -1146,7 +1146,7 @@ main:focus {
   .work-bar span {
     position: absolute;
     inset: 0;
-    background: #8fc0ff;
+    background: #3ea4ff;
     transform: scaleX(0);
     transform-origin: left;
   }
