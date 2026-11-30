@@ -1,22 +1,34 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { localePath, useLang } from '../i18n/lang.js'
-import { projectLabel, projects, projectUrl } from '../data/projects.js'
+import { asset, projectLabel, projects, projectUrl } from '../data/projects.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 import { useMotion } from '../hooks/useMotion.jsx'
 import { gsap } from '../motion/gsap.js'
 import StatusTag from '../components/StatusTag.jsx'
 import Reveal from '../components/Reveal.jsx'
 import HoloFrame from '../components/HoloFrame.jsx'
+import Lightbox from '../components/Lightbox.jsx'
 import ProjectImage from '../components/ProjectImage.jsx'
 import NotFound from './NotFound.jsx'
+
+// Uma seção da página: rótulo à esquerda e conteúdo à direita
+function Block({ label, children }) {
+  return (
+    <section className="grid proj-grid proj-sec">
+      <h2 className="label">{label}</h2>
+      <div className="col">{children}</div>
+    </section>
+  )
+}
 
 export default function ProjectPage() {
   const { slug } = useParams()
   const { lang, t } = useLang()
   const { off } = useMotion()
   const ref = useRef(null)
+  const [zoom, setZoom] = useState(null)
   const project = projects.find((p) => p.slug === slug)
   const tx = project?.[lang]
 
@@ -91,14 +103,18 @@ export default function ProjectPage() {
           </a>
         </div>
 
-        <div className="grid proj-grid">
-          <h2 className="label">{t.project.about}</h2>
-          <div className="col">
-            <Reveal>
-              <p className="lede">{tx.context}</p>
-            </Reveal>
+        <Block label={t.project.about}>
+          <p className="lede">{tx.context}</p>
+        </Block>
 
-            <h3 className="sub">{t.project.highlights}</h3>
+        {tx.purpose && (
+          <Block label={t.project.purpose}>
+            <p className="body">{tx.purpose}</p>
+          </Block>
+        )}
+
+        {tx.highlights?.length > 0 && (
+          <Block label={t.project.highlights}>
             <ol className="hl">
               {tx.highlights.map((h, i) => (
                 <Reveal as="li" key={h} delay={i * 60}>
@@ -107,15 +123,110 @@ export default function ProjectPage() {
                 </Reveal>
               ))}
             </ol>
+          </Block>
+        )}
 
-            <h3 className="sub">{t.project.stack}</h3>
-            <Reveal as="ul" className="pills">
-              {project.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
+        {tx.how?.length > 0 && (
+          <Block label={t.project.how}>
+            <ol className="hl">
+              {tx.how.map((h, i) => (
+                <li key={h}>
+                  <span className="hl-n">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{h}</span>
+                </li>
               ))}
-            </Reveal>
-          </div>
-        </div>
+            </ol>
+          </Block>
+        )}
+
+        {tx.tools?.length > 0 && (
+          <Block label={t.project.tools}>
+            <dl className="tools">
+              {tx.tools.map((g2) => (
+                <div key={g2.name}>
+                  <dt>{g2.name}</dt>
+                  <dd>{g2.items}</dd>
+                </div>
+              ))}
+            </dl>
+          </Block>
+        )}
+
+        {tx.practices?.length > 0 && (
+          <Block label={t.project.practices}>
+            <ul className="bl">
+              {tx.practices.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </Block>
+        )}
+
+        {tx.role && (
+          <Block label={t.project.role}>
+            <p className="body">{tx.role}</p>
+          </Block>
+        )}
+
+        {tx.challenges && (
+          <Block label={t.project.challenges}>
+            <p className="body">{tx.challenges}</p>
+          </Block>
+        )}
+
+        {project.screens?.length > 0 && (
+          <Block label={t.project.screens}>
+            <ul className="shots-grid">
+              {project.screens.map((sc, i) => (
+                <li key={sc.src}>
+                  <button
+                    type="button"
+                    className={`shot-btn${sc.center ? ' center' : ''}`}
+                    onClick={() => setZoom(i)}
+                    aria-label={`${t.project.enlarge}: ${sc[lang]}`}
+                  >
+                    <img src={asset(sc.src)} alt={sc[lang]} loading="lazy" decoding="async" width="1440" height="900" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <Lightbox
+              items={project.screens.map((sc) => ({ src: asset(sc.src), caption: sc[lang] }))}
+              index={zoom}
+              onClose={() => setZoom(null)}
+              onChange={setZoom}
+              labels={{ enlarge: t.project.enlarge, close: t.project.close, prev: t.project.prevImage, next: t.project.nextImage }}
+            />
+          </Block>
+        )}
+
+        <Block label={t.project.stack}>
+          <ul className="pills">
+            {project.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        </Block>
+
+        {project.video && (
+          <Block label={t.project.demo}>
+            <video
+              key={project.slug}
+              className="proj-video"
+              controls
+              preload="metadata"
+              playsInline
+              crossOrigin="anonymous"
+              poster={project.video.poster ? asset(project.video.poster) : undefined}
+            >
+              <source src={asset(project.video.src)} type="video/mp4" />
+              {project.video.captions && (
+                <track kind="subtitles" srcLang="pt-BR" label="Português" src={asset(project.video.captions)} default />
+              )}
+              {t.project.videoNote}
+            </video>
+          </Block>
+        )}
       </div>
     </article>
   )

@@ -94,6 +94,10 @@ export const skills = [
     medium: true, // card mais largo: Figma, Illustrator e Photoshop ficam lado a lado
     text: { pt: 'Figma, Adobe Illustrator, Adobe Photoshop', en: 'Figma, Adobe Illustrator, Adobe Photoshop' },
   },
+  {
+    title: { pt: 'Hardware', en: 'Hardware' },
+    text: { pt: 'Arduino (C/C++), conhecimento em eletrônica', en: 'Arduino (C/C++), electronics knowledge' },
+  },
   { title: { pt: 'Outros', en: 'Others' }, text: { pt: 'Excel, Git, GitHub, Vercel', en: 'Excel, Git, GitHub, Vercel' } },
 ]
 
