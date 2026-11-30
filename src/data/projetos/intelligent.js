@@ -1,8 +1,8 @@
 // Intelligent Team: projeto final do processo seletivo 26.2 da IbmecJr, em parceria com a Visagio.
 export default {
   slug: 'intelligent-team',
-  status: 'code',
-  live: '',
+  status: 'live',
+  live: 'https://jpedroferreira07.github.io/EmpresaB-Inovacoes-Produtos/',
   repo: 'https://github.com/jpedroferreira07/EmpresaB-Inovacoes-Produtos',
   image: 'work/intelligent-team.jpg',
   tags: ['React', 'Vite', 'React Router', 'Django', 'Django REST Framework', 'Git', 'GitHub'],
