@@ -6,6 +6,7 @@ import { useMotion } from '../hooks/useMotion.jsx'
 import { gsap } from '../motion/gsap.js'
 import ProjectCard from '../components/ProjectCard.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
+import SkipProjects from '../components/SkipProjects.jsx'
 
 // Projetos.
 // No computador: a seção fica presa na tela e os cards passam de lado como um
@@ -190,6 +191,7 @@ export default function Featured() {
           <span className="work-hint" aria-hidden="true">{t.projects.hint}</span>
         </div>
       </div>
+      <SkipProjects sectionRef={ref} />
     </section>
   )
 }

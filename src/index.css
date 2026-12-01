@@ -2088,3 +2088,42 @@ body::before {
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
+
+/* ---------- Pular projetos (discreto, aparece no meio da seção) ---------- */
+.skip-work {
+  position: fixed;
+  left: 16px;
+  bottom: 20px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid #ffffff1f;
+  border-radius: 999px;
+  background: #031634b3;
+  color: #f1f5fbb3;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s, border-color 0.25s;
+}
+.skip-work.is-visible {
+  opacity: 0.75;
+  transform: none;
+  pointer-events: auto;
+}
+.skip-work:hover,
+.skip-work:focus-visible {
+  opacity: 1;
+  color: #3ea4ff;
+  border-color: #3ea4ff;
+}
+@media (min-width: 768px) {
+  .skip-work {
+    left: 24px;
+  }
+}
