@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { ChevronsDown } from 'lucide-react'
 import { useLang } from '../i18n/lang.js'
 import { scrollToTarget } from '../motion/scroll.js'
@@ -35,7 +36,8 @@ export default function SkipProjects({ sectionRef }) {
     }
   }, [sectionRef])
 
-  return (
+  // fora da seção: ela fica presa com transform, e isso faria o botão "fixo" seguir a seção em vez da janela
+  return createPortal(
     <button
       type="button"
       className={`skip-work ${visible ? 'is-visible' : ''}`}
@@ -45,6 +47,7 @@ export default function SkipProjects({ sectionRef }) {
     >
       <span>{t.projects.skip}</span>
       <ChevronsDown size={14} aria-hidden="true" />
-    </button>
+    </button>,
+    document.body,
   )
 }
