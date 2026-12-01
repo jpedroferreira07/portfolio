@@ -24,7 +24,7 @@ export default function Featured() {
     const mm = gsap.matchMedia()
 
     // ----- computador: carrossel horizontal 3D -----
-    mm.add('(min-width: 900px)', () => {
+    mm.add('(min-width: 1025px)', () => {
       section.classList.add('is-rail')
       const track = section.querySelector('.work-track')
       const cards = gsap.utils.toArray(section.querySelectorAll('.work-card'))
