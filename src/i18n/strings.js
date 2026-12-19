@@ -12,7 +12,7 @@ export const strings = {
     motion: { pause: 'Pausar animações', play: 'Retomar animações' },
     metaTitle: 'João Pedro Ferreira - Portfólio',
     metaDesc:
-      'Portfólio de João Pedro Ferreira, estudante de Engenharia de Computação no Ibmec e desenvolvedor de inovações na Ibmec Jr Soluções.',
+      'Portfólio de João Pedro Ferreira, estudante de Engenharia de Computação no Ibmec e desenvolvedor Full Stack na Ibmec Jr Soluções.',
     hero: {
       title: 'João Pedro Ferreira',
       lead: 'Construo soluções digitais completas, da concepção à entrega, desenvolvendo sites, sistemas web e automações com IA. Atualmente, curso Engenharia de Computação no Ibmec e integro o setor de Inovações da Ibmec Jr, onde aplico meus conhecimentos e aprendo todos os dias.',
@@ -104,7 +104,7 @@ export const strings = {
     motion: { pause: 'Pause animations', play: 'Resume animations' },
     metaTitle: 'João Pedro Ferreira - Portfolio',
     metaDesc:
-      'Portfolio of João Pedro Ferreira, Computer Engineering student at Ibmec and innovation developer at Ibmec Jr Soluções.',
+      'Portfolio of João Pedro Ferreira, Computer Engineering student at Ibmec and Full Stack developer at Ibmec Jr Soluções.',
     hero: {
       title: 'João Pedro Ferreira',
       lead: 'I build complete digital solutions, from conception to delivery, developing websites, web systems and AI automations. Currently, I study Computer Engineering at Ibmec and am part of the Innovation department at Ibmec Jr, where I apply my knowledge and learn every day.',

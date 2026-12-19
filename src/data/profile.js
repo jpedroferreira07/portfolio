@@ -16,7 +16,7 @@ export const profile = {
 
 export const experience = [
   {
-    title: { pt: 'Desenvolvedor de Inovações', en: 'Innovation Developer' },
+    title: { pt: 'Desenvolvedor Full Stack', en: 'Full Stack Developer' },
     sub: 'Ibmec Jr Soluções',
     text: {
       pt: 'Faço parte do time de Inovações da Ibmec Jr, onde crio soluções digitais e entrego funcionalidades para os projetos da empresa, trabalhando em equipe.',
